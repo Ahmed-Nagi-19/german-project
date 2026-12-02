@@ -16,16 +16,21 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
   color: var(--text);
   line-height: 1.7;
   min-height: 100vh;
-  padding: 24px 16px 48px;
+  padding: 16px 12px 32px;
 }
 
 .container {
+  width: 100%;
   max-width: 980px;
   margin: 0 auto;
 }
@@ -33,11 +38,11 @@ body {
 header {
   background: var(--card-bg);
   border-top: 6px solid var(--primary);
-  border-radius: 18px;
-  padding: 32px 24px;
+  border-radius: 14px;
+  padding: 22px 16px;
   text-align: center;
   box-shadow: 0 10px 28px rgba(31, 78, 120, 0.08);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .badge {
@@ -54,51 +59,74 @@ header {
 
 header h1 {
   color: var(--primary);
-  font-size: 2.2rem;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  line-height: 1.25;
   margin-bottom: 8px;
 }
 
 header p {
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 nav a {
+  flex: 1 1 auto;
+  text-align: center;
   text-decoration: none;
   background: var(--card-bg);
   color: var(--primary);
   font-weight: 600;
-  padding: 10px 18px;
+  font-size: 0.92rem;
+  padding: 9px 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
   box-shadow: 0 4px 12px rgba(31, 78, 120, 0.05);
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
-nav a:hover {
+nav a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+nav a:active {
   background: var(--primary);
   color: #ffffff;
-  transform: translateY(-2px);
 }
 
+@media (hover: hover) {
+  nav a:hover {
+    background: var(--primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+/* Mobile base: 1 column */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 
 .card {
+  min-width: 0;
+  overflow-wrap: break-word;
+  scroll-margin-top: 16px;
   background: var(--card-bg);
-  border-radius: 16px;
-  padding: 24px;
+  border-radius: 14px;
+  padding: 18px 16px;
   border: 1px solid var(--border);
   border-left: 5px solid var(--accent);
   box-shadow: 0 8px 22px rgba(31, 78, 120, 0.06);
@@ -108,17 +136,13 @@ nav a:hover {
   border-left-color: var(--primary);
 }
 
-.card.blue-accent.familie {
-  grid-column: span 2;
-}
-
 .card.red-accent {
   border-left-color: var(--danger);
 }
 
 .card h2 {
   color: var(--primary);
-  font-size: 1.35rem;
+  font-size: clamp(1.18rem, 3vw, 1.35rem);
   margin-bottom: 14px;
   padding-bottom: 8px;
   border-bottom: 1px dashed var(--border);
@@ -126,13 +150,17 @@ nav a:hover {
 
 .card p {
   margin-bottom: 8px;
-  font-size: 1.02rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.02rem);
+}
+
+.card p:last-child {
+  margin-bottom: 0;
 }
 
 .tree-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
   gap: 8px;
   margin-top: 8px;
 }
@@ -199,18 +227,76 @@ nav a:hover {
 }
 
 footer {
-  margin-top: 28px;
+  margin-top: 20px;
   text-align: center;
   background: var(--card-bg);
-  padding: 18px;
+  padding: 14px;
   border-radius: 14px;
   border: 1px solid var(--border);
   color: var(--primary);
   font-weight: 600;
 }
 
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 1.7rem;
+/* Tablet screens: 2 columns, .familie spans full row */
+@media (min-width: 620px) {
+  body {
+    padding: 24px 16px 48px;
+  }
+
+  header {
+    border-radius: 18px;
+    padding: 32px 24px;
+    margin-bottom: 20px;
+  }
+
+  nav {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  nav a {
+    flex: 0 1 auto;
+    font-size: 1rem;
+    padding: 10px 18px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .card.familie {
+    grid-column: span 2;
+  }
+
+  footer {
+    margin-top: 28px;
+    padding: 18px;
+  }
+}
+
+/* Desktop screens: 3 columns, .familie spans 2 columns */
+@media (min-width: 920px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  nav a {
+    transition: none;
+  }
+
+  nav a:hover {
+    transform: none;
   }
 }
